@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Guess the Number - Puzzle Pop</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #e0f7fa;
+    text-align: center;
+    padding-top: 50px;
+    color: #00796b;
+  }
+  h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+  }
+  input[type="number"] {
+    padding: 10px;
+    font-size: 1.2em;
+    width: 100px;
+    border-radius: 5px;
+    border: 2px solid #00796b;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    margin-left: 10px;
+    border-radius: 5px;
+    border: none;
+    background-color: #00796b;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #004d40;
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 1.4em;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎲 Guess the Number 🎲</h1>
+<p>I'm thinking of a number between 1 and 100. Try to guess it!</p>
+
+<input type="number" id="guessInput" min="1" max="100" />
+<button onclick="checkGuess()">Guess</button>
+
+<div id="message"></div>
+
+<script>
+  const secretNumber = Math.floor(Math.random() * 100) + 1;
+  const message = document.getElementById('message');
+
+  function checkGuess() {
+    const guess = Number(document.getElementById('guessInput').value);
+    if (!guess || guess < 1 || guess > 100) {
+      message.textContent = 'Please enter a valid number between 1 and 100.';
+      message.style.color = 'red';
+      return;
+    }
+    if (guess === secretNumber) {
+      message.textContent = '🎉 Correct! You guessed the number!';
+      message.style.color = 'green';
+    } else if (guess < secretNumber) {
+      message.textContent = 'Try higher!';
+      message.style.color = '#00796b';
+    } else {
+      message.textContent = 'Try lower!';
+      message.style.color = '#00796b';
+    }
+  }
+</script>
+
+</body>
+</html>
